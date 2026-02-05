@@ -1,0 +1,126 @@
+/* Additional app-specific styles */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+}
+
+/* Page transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+.page-exit {
+  opacity: 1;
+}
+
+.page-exit-active {
+  opacity: 0;
+  transition: opacity 300ms;
+}
+
+/* Agricultural themed background patterns */
+.bg-pattern-farm {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2322c55e' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Empty state */
+.empty-state {
+  @apply text-center py-12;
+}
+
+.empty-state-icon {
+  @apply text-gray-400 text-6xl mb-4;
+}
+
+.empty-state-text {
+  @apply text-gray-500 text-lg;
+}
+
+/* Stats card animation */
+.stat-card {
+  @apply transform transition-all duration-300 hover:scale-105 hover:shadow-lg;
+}
+
+/* Weather widget styles */
+.weather-widget {
+  @apply bg-gradient-to-br from-blue-400 to-blue-600 text-white rounded-xl p-6 shadow-lg;
+}
+
+/* Activity calendar styles */
+.calendar-day {
+  @apply aspect-square flex items-center justify-center rounded-lg hover:bg-primary-50 cursor-pointer transition-colors;
+}
+
+.calendar-day.has-activity {
+  @apply bg-primary-100 font-semibold;
+}
+
+.calendar-day.today {
+  @apply ring-2 ring-primary-500;
+}
+
+/* Chart container */
+.chart-container {
+  @apply w-full h-64 md:h-80;
+}
+
+/* Mobile navigation */
+.mobile-nav {
+  @apply fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 safe-bottom z-50;
+}
+
+.mobile-nav-item {
+  @apply flex flex-col items-center justify-center py-2 text-xs transition-colors;
+}
+
+.mobile-nav-item.active {
+  @apply text-primary-600;
+}
+
+/* Floating action button */
+.fab {
+  @apply fixed bottom-20 right-4 w-14 h-14 rounded-full shadow-lg flex items-center justify-center text-white bg-primary-600 hover:bg-primary-700 active:scale-95 transform transition-all z-40;
+}
+
+/* Image upload preview */
+.image-preview {
+  @apply relative w-full h-48 rounded-lg overflow-hidden border-2 border-dashed border-gray-300 hover:border-primary-500 transition-colors;
+}
+
+.image-preview img {
+  @apply w-full h-full object-cover;
+}
+
+/* Progress bar */
+.progress-bar {
+  @apply w-full bg-gray-200 rounded-full h-2 overflow-hidden;
+}
+
+.progress-fill {
+  @apply h-full bg-primary-600 transition-all duration-300 rounded-full;
+}
+
+/* Notification dot */
+.notification-dot {
+  @apply absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full border-2 border-white;
+}
+
+/* Mobile-optimized form */
+.mobile-form input,
+.mobile-form select,
+.mobile-form textarea {
+  @apply text-base; /* Prevents zoom on iOS */
+}
